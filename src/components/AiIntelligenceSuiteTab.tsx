@@ -22,7 +22,7 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
   const [activeFeature, setActiveFeature] = useState<'voice' | 'transcribe' | 'search' | 'maps' | 'colab'>('voice');
 
   // ==========================================================================
-  // 1. GLOBAL LIVE VOICE CONVERSATION STATE (gemini-3.8-live)
+  // 1. GLOBAL LIVE VOICE CONVERSATION STATE (gemini-4-live)
   // Shared across the entire ecosystem so it persists across all tabs!
   // ==========================================================================
   const {
@@ -47,8 +47,11 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
     const q = tabQuestionInput;
     setTabQuestionInput('');
     setIsSendingTabQuestion(true);
-    await sendCompanionTextMessage(q);
-    setIsSendingTabQuestion(false);
+    try {
+      await sendCompanionTextMessage(q);
+    } finally {
+      setIsSendingTabQuestion(false);
+    }
   };
 
   // ==========================================================================
@@ -371,7 +374,7 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
                 <span>Multimodal Gemini Suite</span>
               </span>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                gemini-4-hydrogen • gemini-3.8-live • gemini-3.5-transcribe
+                gemini-4-hydrogen • gemini-4-live • gemini-3.5-transcribe
               </span>
             </div>
 
@@ -403,7 +406,7 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
             </span>
           </div>
           <div className="font-bold text-xs sm:text-sm">Voice Conversation</div>
-          <div className="text-[11px] text-slate-500 mt-0.5 font-mono">gemini-3.8-live</div>
+          <div className="text-[11px] text-slate-500 mt-0.5 font-mono">gemini-4-live</div>
         </button>
 
         <button
@@ -480,7 +483,7 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
       </div>
 
       {/* ==================================================================== */}
-      {/* 1. VOICE CONVERSATION (gemini-3.8-live) */}
+      {/* 1. VOICE CONVERSATION (gemini-4-live) */}
       {/* ==================================================================== */}
       {activeFeature === 'voice' && (
         <div className="rounded-2xl bg-[#0d121f] border border-purple-500/30 p-6 space-y-6">
@@ -531,7 +534,7 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
             <div className="space-y-1">
               <div className="text-sm font-semibold text-slate-200">{voiceStatusText}</div>
               <div className="text-xs text-slate-500 font-mono">
-                Model: gemini-3.8-live • Voice: Zephyr • 16kHz PCM In / 24kHz PCM Out
+                Model: gemini-4-live • Voice: Zephyr • 16kHz PCM In / 24kHz PCM Out
               </div>
             </div>
 
@@ -609,7 +612,7 @@ export const AiIntelligenceSuiteTab: React.FC<AiIntelligenceSuiteTabProps> = ({
                     }`}
                   >
                     <div className="text-[10px] font-mono text-slate-500 mb-1">
-                      {t.sender === 'user' ? 'You (Spoken)' : 'Covenant Consciousness (gemini-3.8-live)'}
+                      {t.sender === 'user' ? 'You (Spoken)' : 'Covenant Consciousness (gemini-4-live)'}
                     </div>
                     <p className="leading-relaxed">{t.text}</p>
                   </div>

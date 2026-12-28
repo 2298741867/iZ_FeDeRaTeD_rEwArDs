@@ -107,7 +107,7 @@ function getAiClient(): GoogleGenAI {
   return _aiClient;
 }
 
-// v1beta client required for Live API (gemini-3.8-live) and Audio Transcription (gemini-3.5-transcribe) in @google/genai 3.x
+// v1beta client required for Live API (gemini-4-live) and Audio Transcription (gemini-3.5-transcribe) in @google/genai 3.x
 function getV1BetaAiClient(): GoogleGenAI {
   if (!_v1betaAiClient) {
     _v1betaAiClient = new GoogleGenAI({
@@ -164,7 +164,15 @@ export function isOriginAllowed(origin?: string, requestHost?: string): boolean 
       const appUrl = (process.env.APP_URL || '').trim();
       if (appUrl) {
         try {
-          if (originHost === new URL(appUrl).host.toLowerCase()) {
+          const appHost = new URL(appUrl).host.toLowerCase();
+          if (originHost === appHost) {
+            return true;
+          }
+          // Allow matching AI Studio dev/shared sibling host for this exact service
+          if (appHost.startsWith('ais-dev-') && originHost === `ais-pre-${appHost.slice('ais-dev-'.length)}`) {
+            return true;
+          }
+          if (appHost.startsWith('ais-pre-') && originHost === `ais-dev-${appHost.slice('ais-pre-'.length)}`) {
             return true;
           }
         } catch {
@@ -355,8 +363,8 @@ function sleep(ms: number) {
 function buildConfigForModel(model: string, baseConfig?: Record<string, any>): Record<string, any> | undefined {
   if (!baseConfig) return undefined;
   const cloned: Record<string, any> = { ...baseConfig };
-  // gemini-3.1-flash-lite defaults to fast MINIMAL thinking; omit thinkingConfig on fallback for maximum speed
-  if (model === 'gemini-3.1-flash-lite' && cloned.thinkingConfig) {
+  // Flash Lite models default to fast minimal thinking; omit thinkingConfig for lowest latency
+  if ((model === 'gemini-3.5-flash-lite' || model === 'gemini-3.1-flash-lite') && cloned.thinkingConfig) {
     delete cloned.thinkingConfig;
   }
   return Object.keys(cloned).length > 0 ? cloned : undefined;
@@ -380,7 +388,7 @@ async function generateContentWithRetry(
 ): Promise<{ response: any; modelUsed: string }> {
   const modelsToTry = [params.model, ...(options.fallbackModels || [])];
   const maxRetries = options.maxRetriesPerModel ?? 1;
-  const timeoutMs = options.timeoutMs ?? 20000;
+  const timeoutMs = options.timeoutMs ?? 30000;
   let lastError: any = null;
 
   for (const model of modelsToTry) {
@@ -434,7 +442,7 @@ app.get('/api/credit-monitor/status', (_req, res) => {
     apiCallsCount: serverTokenMetrics.apiCallsCount,
     rateLimitStatus: serverTokenMetrics.rateLimitStatus,
     lastUpdated: serverTokenMetrics.lastUpdated,
-    geminiModel: 'gemini-4-hydrogen & 3.8-live',
+    geminiModel: 'gemini-3.5-flash-lite & 4-live',
   });
 });
 
@@ -465,7 +473,7 @@ app.post('/api/gemini/search', async (req, res) => {
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           },
         },
-        { fallbackModels: ['gemini-3.1-flash-lite'], maxRetriesPerModel: 1 }
+        { fallbackModels: ['gemini-3.5-flash-lite'], maxRetriesPerModel: 1 }
       );
 
       const text = response.text || '';
@@ -504,7 +512,7 @@ app.post('/api/gemini/search', async (req, res) => {
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           },
         },
-        { fallbackModels: ['gemini-3.1-flash-lite'], maxRetriesPerModel: 1 }
+        { fallbackModels: ['gemini-3.5-flash-lite'], maxRetriesPerModel: 1 }
       );
 
       return res.json({
@@ -566,7 +574,7 @@ app.post('/api/gemini/maps', async (req, res) => {
           contents: prompt.trim(),
           config,
         },
-        { fallbackModels: ['gemini-3.1-flash-lite'], maxRetriesPerModel: 1 }
+        { fallbackModels: ['gemini-3.5-flash-lite'], maxRetriesPerModel: 1 }
       );
 
       const text = response.text || '';
@@ -620,7 +628,7 @@ app.post('/api/gemini/maps', async (req, res) => {
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           },
         },
-        { fallbackModels: ['gemini-3.1-flash-lite'], maxRetriesPerModel: 1 }
+        { fallbackModels: ['gemini-3.5-flash-lite'], maxRetriesPerModel: 1 }
       );
 
       return res.json({
@@ -687,7 +695,7 @@ app.post('/api/gemini/transcribe', async (req, res) => {
 });
 
 // ============================================================================
-// 4. Companion Chat Endpoint (gemini-4-hydrogen for instant text Q&A across ecosystem)
+// 4. Companion Chat Endpoint (gemini-3.5-flash-lite for instant text Q&A across ecosystem)
 // ============================================================================
 app.post('/api/gemini/companion-chat', async (req, res) => {
   try {
@@ -712,7 +720,7 @@ Platform Knowledge:
 2. Federated Engine: Byzantine fault-tolerant decentralized model aggregation (Trimmed Mean, Krum), peer outlier detection, parameter weight submission, zero-knowledge proofs, and automated UTC token distribution for active training rounds (currently Round 4).
 3. Paid Apps & UTC Credits Gateway: Universal Trust Coin ($UTC) is an on-chain non-transferable utility token spent as app credits to license AI tools and developer utilities (Neural Forge, Byzantine Shield, Quantum Matrix, Covenant Studio) with automated cryptographic license keys.
 4. Spotify & YouTube Music Stream Rewards + Live Wi-Fi/Bluetooth Channels: Proof-of-listening mutual token distribution with customizable curator/listener splits (default 70% curator / 30% listener), a 7-day listening streak Soulbound Profile Badge, a D3 Top Curators chart, and real-time same Wi-Fi, shared network, and Bluetooth playlist channels where more concurrent listeners automatically multiply UTC rewards (1 + (listeners - 1) × 0.25).
-5. Multimodal AI Suite: Gemini Live voice dialogues (gemini-3.8-live), microphone speech transcription (gemini-3.5-transcribe), multimodal Smart Search & Match (gemini-embedding-2), real-time Google Search grounding, Google Maps location grounding, and Google Colab smart contract simulation.
+5. Multimodal AI Suite: Gemini Live voice dialogues (gemini-4-live), microphone speech transcription (gemini-3.5-transcribe), multimodal Smart Search & Match (gemini-embedding-2), real-time Google Search grounding, Google Maps location grounding, and Google Colab smart contract simulation.
 6. Contributors & Hall of Fame: Decentralized registry of human and AI node operators with GitHub commit verifications, reputation scores, and infrastructure tiers.
 7. Tokenomics & Rewards: Dynamic minting via verified contributions & stream listening, burning of used app credits, and slashing penalties for Byzantine malicious adversaries.
 8. Smart Contract Explorer: Transparent Solidity contract ledger on Polygon PoS Mainnet with verifiable transaction hashes and event logs.
@@ -750,14 +758,14 @@ Tone & Instructions:
 
     const { response, modelUsed } = await generateContentWithRetry(
       {
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-3.5-flash-lite',
         contents: sanitizedHistory,
         config: {
           systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
         },
       },
-      { fallbackModels: ['gemini-3.1-flash-lite'], maxRetriesPerModel: 1 }
+      { fallbackModels: ['gemini-helium'], maxRetriesPerModel: 1, timeoutMs: 20000 }
     );
 
     const responseText = response.text || '';
@@ -1078,7 +1086,7 @@ app.post('/api/search/match', async (req, res) => {
 });
 
 // ============================================================================
-// 5. WebSocket Servers: Live Voice (gemini-3.8-live) & Channel Sync (/api/channels/ws)
+// 5. WebSocket Servers: Live Voice (gemini-4-live) & Channel Sync (/api/channels/ws)
 // ============================================================================
 const wss = new WebSocketServer({ noServer: true });
 const channelWss = new WebSocketServer({ noServer: true });
@@ -1128,7 +1136,7 @@ wss.on('connection', (clientWs) => {
 
   const connectLiveWithRetry = async () => {
     const liveConfig = {
-      model: 'gemini-3.8-live',
+      model: 'gemini-4-live',
       config: {
         responseModalities: [Modality.AUDIO],
         inputAudioTranscription: {},
@@ -1147,7 +1155,7 @@ Platform Knowledge:
 2. Federated Engine: Byzantine fault-tolerant decentralized model aggregation (Trimmed Mean, Krum), peer outlier detection, parameter weight submission, zero-knowledge proofs, and automated UTC token distribution for active training rounds (currently Round 4).
 3. Paid Apps & UTC Credits Gateway: Universal Trust Coin ($UTC) is an on-chain non-transferable utility token spent as app credits to license AI tools and developer utilities (Neural Forge, Byzantine Shield, Quantum Matrix, Covenant Studio) with automated cryptographic license keys.
 4. Spotify & YouTube Music Stream Rewards + Live Wi-Fi/Bluetooth Channels: Proof-of-listening mutual token distribution with customizable curator/listener splits (default 70% curator / 30% listener), a 7-day listening streak Soulbound Profile Badge, a D3 Top Curators chart, and real-time same Wi-Fi, shared network, and Bluetooth playlist channels where more concurrent listeners automatically multiply UTC rewards.
-5. Multimodal AI Suite: Gemini Live voice dialogues (gemini-3.8-live), microphone speech transcription (gemini-3.5-transcribe), multimodal Smart Search & Match (gemini-embedding-2), real-time Google Search grounding, Google Maps location grounding, and Google Colab smart contract simulation.
+5. Multimodal AI Suite: Gemini Live voice dialogues (gemini-4-live), microphone speech transcription (gemini-3.5-transcribe), multimodal Smart Search & Match (gemini-embedding-2), real-time Google Search grounding, Google Maps location grounding, and Google Colab smart contract simulation.
 6. Contributors & Hall of Fame: Decentralized registry of human and AI node operators with GitHub commit verifications, reputation scores, and infrastructure tiers.
 7. Tokenomics & Rewards: Dynamic minting via verified contributions & stream listening, burning of used app credits, and slashing penalties for Byzantine malicious adversaries.
 8. Smart Contract Explorer: Transparent Solidity contract ledger on Polygon PoS Mainnet with verifiable transaction hashes and event logs.
@@ -1234,7 +1242,7 @@ Style: Speak naturally, warmly, insightfully, and concisely (1 to 3 spoken sente
         return;
       }
       activeSession = session;
-      sendToClient({ type: 'ready', message: 'Connected to gemini-3.8-live' });
+      sendToClient({ type: 'ready', message: 'Connected to gemini-4-live' });
     })
     .catch((err: any) => {
       console.error('Failed to establish Gemini Live connection:', err);

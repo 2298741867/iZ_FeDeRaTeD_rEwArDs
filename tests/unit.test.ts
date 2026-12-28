@@ -81,10 +81,12 @@ describe('iZ-world- server security & Gemini error helpers', () => {
 
       assert.equal(isOriginAllowed('https://covenant.example'), true);
       assert.equal(isOriginAllowed('https://ais-pre-example.us-east1.run.app'), true);
+      assert.equal(isOriginAllowed('https://ais-dev-example.us-east1.run.app'), true);
       assert.equal(
-        isOriginAllowed('https://ais-dev-example.us-east1.run.app', 'ais-dev-example.us-east1.run.app'),
+        isOriginAllowed('https://custom-host.example', 'custom-host.example'),
         true
       );
+      assert.equal(isOriginAllowed('https://ais-dev-other.us-east1.run.app'), false);
       assert.equal(isOriginAllowed('https://evil.example', 'ais-dev-example.us-east1.run.app'), false);
       assert.equal(isOriginAllowed(undefined), false);
 

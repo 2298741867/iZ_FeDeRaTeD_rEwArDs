@@ -130,8 +130,11 @@ export const FloatingAiCompanion: React.FC<FloatingAiCompanionProps> = ({
 
     setInputQuestion('');
     setIsSending(true);
-    await sendCompanionTextMessage(q);
-    setIsSending(false);
+    try {
+      await sendCompanionTextMessage(q);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const currentTabMeta = TAB_NAMES[activeTab] || {

@@ -23,7 +23,7 @@ export const CreditMonitor: React.FC<CreditMonitorProps> = ({ onTopUpClick }) =>
     apiCallsCount: 18,
     rateLimitStatus: 'optimal',
     lastUpdated: Date.now(),
-    geminiModel: 'gemini-4-hydrogen & 3.8-live',
+    geminiModel: 'gemini-3.5-flash-lite & 4-live',
   });
 
   const [isOpen, setIsOpen] = useState(false);

@@ -241,7 +241,7 @@ export const AiAgentProvider: React.FC<{
       outputAudioCtxRef.current = outputCtx;
       nextStartTimeRef.current = outputCtx.currentTime;
 
-      setVoiceStatusText('Connecting to gemini-3.8-live WebSocket...');
+      setVoiceStatusText('Connecting to gemini-4-live WebSocket...');
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${protocol}//${window.location.host}/api/live`;
       const ws = new WebSocket(wsUrl);
@@ -446,7 +446,6 @@ export const AiAgentProvider: React.FC<{
       } catch {
         data = { error: rawBody || `Zephyr returned status ${res.status}` };
       }
-      setIsModelSpeaking(false);
 
       if (!res.ok) {
         throw new Error(data.error || 'Failed to fetch response from Zephyr');
@@ -463,13 +462,14 @@ export const AiAgentProvider: React.FC<{
       ]);
       return answer;
     } catch (err: any) {
-      setIsModelSpeaking(false);
       const errorMsg = `Error: ${err.message || 'Could not communicate with Zephyr'}`;
       setLiveTranscript(prev => [
         ...prev,
         { id: 'm-' + Date.now(), sender: 'model', text: errorMsg, timestamp: Date.now() }
       ]);
       return null;
+    } finally {
+      setIsModelSpeaking(false);
     }
   }, []);
 
