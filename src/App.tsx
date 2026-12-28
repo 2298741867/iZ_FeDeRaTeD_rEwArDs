@@ -869,6 +869,36 @@ function CovenantWorkspace() {
           activeTab={activeTab}
         />
 
+        {/* Voluntary support — no paywall, everything here stays free */}
+        <section className="border-t border-amber-500/20 bg-[#0a0c12] py-8">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-3">
+            <h2 className="font-cinzel text-lg font-bold text-white">
+              💡 Keep Izzie's subscriptions going
+            </h2>
+            <p className="text-sm text-slate-300">
+              Voluntary support helps pay for the AI and cloud subscriptions that keep
+              this covenant, iZ://WarZ, and the help doorway running. Not charity,
+              not tax-deductible — and everything here stays free either way.
+            </p>
+            <a
+              href="https://donate.stripe.com/dRm8wP6y35Zpdps8p2eME0b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-bold text-black hover:bg-amber-400 transition-colors"
+            >
+              <span>Choose an amount — keep the lights on</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <p className="text-[11px] text-slate-500">
+              Charity giving stays separate and goes direct to the charities at{' '}
+              <a href="https://izzianity27.org/give" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300">
+                izzianity27.org/give
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
         {/* Footer with Attribution & Dedication */}
         <footer className="border-t border-slate-800/80 bg-[#06080d] py-8 text-xs text-slate-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">

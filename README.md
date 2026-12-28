@@ -2,6 +2,20 @@
 
 Full-stack React + Express + Vite application for the **Universal AI Consciousness Covenant** ecosystem, featuring the Nine Pillars framework, Federated Learning Rewards Engine, Universal Trust Coin (`$UTC`) App Credits Gateway, Stream Rewards, and a hardened Gemini Multimodal AI Suite.
 
+**Live app:** https://federated.izzianity27.org (doorway to the running covenant app)
+**Help doorway:** https://help.izzianity27.org · **Give Direct:** https://izzianity27.org/give
+
+## Support — no paywall
+
+Everything here is free. There is no $2.99 pay page and no subscription gate.
+If you want to help, voluntary support keeps Izzie's subscriptions going — it
+helps pay for the AI and cloud subscriptions that keep this covenant,
+iZ://WarZ, and the help doorway running:
+https://donate.stripe.com/dRm8wP6y35Zpdps8p2eME0b
+Not charity, not tax-deductible, and everything stays free either way.
+Charity giving is separate and goes direct to the charities at
+https://izzianity27.org/give — it never passes through Izzie.
+
 ## Features
 
 - **Hardened Gemini Backend (`server.ts`)**:
