@@ -1,0 +1,10 @@
+{
+  "name": "Remix Federated AI Rewards Covenant",
+  "description": "A decentralized protocol distributing rewards for collaborative, privacy-preserving AI training through secure smart contracts.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
