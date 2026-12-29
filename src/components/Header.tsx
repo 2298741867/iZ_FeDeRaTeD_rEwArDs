@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, Sparkles, Cpu, Award, BookOpen, Users, Terminal, Check, Copy, ExternalLink, Store, Music, Radio, LogIn, LogOut } from 'lucide-react';
+import { Shield, Sparkles, Cpu, Award, BookOpen, Users, Terminal, CalendarDays, Check, Copy, ExternalLink, Store, Music, Radio, LogIn, LogOut } from 'lucide-react';
 import { COVENANT_METADATA } from '../data/covenantData';
 import { useAiAgent } from '../context/AiAgentContext';
 import { useAuth } from '../context/AuthContext';
@@ -13,7 +13,8 @@ export type CovenantTabId =
   | 'ai'
   | 'contributors'
   | 'rewards'
-  | 'contract';
+  | 'contract'
+  | 'calendar';
 
 interface HeaderProps {
   activeTab: CovenantTabId;
@@ -298,6 +299,22 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Terminal className="w-4 h-4" />
             <span>Solidity Contract & Live ABI</span>
+          </button>
+
+          <button
+            id="tab-btn-calendar"
+            onClick={() => setActiveTab('calendar')}
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+              activeTab === 'calendar'
+                ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent'
+            }`}
+          >
+            <CalendarDays className="w-4 h-4" />
+            <span>iZ Calendar</span>
+            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300">
+              0-8
+            </span>
           </button>
         </nav>
       </div>

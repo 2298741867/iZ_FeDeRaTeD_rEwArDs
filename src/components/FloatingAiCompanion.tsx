@@ -85,6 +85,15 @@ const TAB_NAMES: Record<string, { label: string; icon: string; questions: string
       'How are event logs cryptographically validated?',
       'Where can I view the Solidity contract code?'
     ]
+  },
+  calendar: {
+    label: 'iZ Calendar',
+    icon: '🫥',
+    questions: [
+      'What is iZ.day, and why is day 0 invisible?',
+      'Why does the iZ calendar have 11 months of 32 days?',
+      'What replaced January and February?'
+    ]
   }
 };
 

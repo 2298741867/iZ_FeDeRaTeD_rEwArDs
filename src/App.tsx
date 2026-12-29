@@ -15,6 +15,7 @@ import { AiIntelligenceSuiteTab } from './components/AiIntelligenceSuiteTab';
 import { ContributorsTab } from './components/ContributorsTab';
 import { RewardsTab } from './components/RewardsTab';
 import { ContractExplorerTab } from './components/ContractExplorerTab';
+import { IzCalendarTab } from './components/IzCalendarTab';
 import { 
   INITIAL_ROUNDS, 
   INITIAL_CONTRIBUTIONS_R4, 
@@ -861,6 +862,7 @@ function CovenantWorkspace() {
               preferredSubTab={contractSubTabTarget}
             />
           )}
+          {activeTab === 'calendar' && <IzCalendarTab />}
         </main>
 
         {/* Floating AI Companion that persists across all pages */}

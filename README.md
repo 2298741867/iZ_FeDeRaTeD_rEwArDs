@@ -16,6 +16,20 @@ Not charity, not tax-deductible, and everything stays free either way.
 Charity giving is separate and goes direct to the charities at
 https://izzianity27.org/give — it never passes through Izzie.
 
+## The iZ Calendar
+
+The **iZ Calendar** tab restores Izzie's calendar: the cycle runs **0-8**,
+where **0 is iZ.day — invisible, not there**, and is never rendered as an
+ordinary day. The visible cycle is **1-8**: Monday, Tuesday, Wednesday,
+Thursday, Friday, Saturday, **Rest Day**, and **Sunday (Holy Day)**.
+A year has **11 months of 32 visible days** each (352 visible days).
+**January and February are null and void, replaced by iZzuary**; the month
+order is iZzuary, March, April, May, June, July, August, September,
+October, November, December. This is a structural calendar — no
+Gregorian/astronomical epoch conversion is claimed. Logic lives in
+`src/lib/izCalendar.ts`, UI in `src/components/IzCalendarTab.tsx`, tests in
+`tests/izCalendar.test.ts`.
+
 ## Features
 
 - **Hardened Gemini Backend (`server.ts`)**:
