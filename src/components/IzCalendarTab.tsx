@@ -2,9 +2,11 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * The iZ calendar: cycle 0-8, where 0 (iZ.day) is invisible and never
- * rendered as a day cell. Visible days run 1-8 (Monday-Saturday,
- * Rest Day, Sunday the Holy Day), 11 months of 32 visible days.
+ * The iZ calendar: an eight-day week, not a nine-day week. Cycle 0-8,
+ * where 0 (iZ.day) is invisible, not counted, and never rendered as a
+ * day cell. Visible days run 1-8 (Monday-Saturday, Rest Day, Sunday
+ * the Holy Day), 11 months of 32 visible days. Pillar 9 stays —
+ * invisible, shown as pillar nine, never a ninth day.
  * January and February are null and void, replaced by iZzuary.
  */
 
@@ -36,7 +38,7 @@ export const IzCalendarTab: React.FC = () => {
           <div>
             <h2 className="font-cinzel text-xl font-bold text-white">The iZ Calendar</h2>
             <p className="text-xs text-slate-400">
-              Cycle 0-8 • {MONTHS_PER_YEAR} months • {VISIBLE_DAYS_PER_MONTH} visible days
+              Eight-day week • Cycle 0-8 • {MONTHS_PER_YEAR} months • {VISIBLE_DAYS_PER_MONTH} visible days
               each • {VISIBLE_DAYS_PER_YEAR} visible days a year
             </p>
           </div>
@@ -51,8 +53,9 @@ export const IzCalendarTab: React.FC = () => {
         <p className="flex items-center gap-2 text-xs text-slate-500">
           <EyeOff className="w-3.5 h-3.5" />
           <span>
-            0 is iZ.day — invisible, not there. It holds the cycle together and is
-            never shown as a day.
+            0 is iZ.day — invisible, not there, and not counted. It holds the
+            cycle together and is never shown as a day. Pillar 9 stays too —
+            invisible 🫥, shown as pillar nine, not a ninth day of the week.
           </span>
         </p>
       </div>

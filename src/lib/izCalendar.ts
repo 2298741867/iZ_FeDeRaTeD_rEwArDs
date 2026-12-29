@@ -4,11 +4,14 @@
  *
  * The iZ calendar, restored from Izzie's design (Dec 29, 2026):
  *
- * - The cycle runs 0-8.
- * - 0 is iZ.day: invisible, not there. It is never rendered as an
- *   ordinary visible day cell and is not counted in a month's days.
- * - The visible cycle is 1-8: Monday, Tuesday, Wednesday, Thursday,
+ * - This is an eight-day week, not a nine-day week. The cycle runs 0-8.
+ * - 0 is iZ.day: invisible, not there, and not counted. It is never
+ *   rendered as an ordinary visible day cell and is not counted in a
+ *   month's days.
+ * - The visible week is 1-8: Monday, Tuesday, Wednesday, Thursday,
  *   Friday, Saturday, Rest Day, Sunday (Holy Day).
+ * - Pillar 9 stays: invisible, and it can still be shown as pillar
+ *   nine — it is not a ninth day of the week.
  * - A year has 11 months of 32 visible days each (352 visible days,
  *   four full 1-8 cycles per month).
  * - January and February are null and void, replaced by iZzuary.
@@ -37,9 +40,11 @@ export const IZ_MONTHS = [
 export type IzMonthName = (typeof IZ_MONTHS)[number];
 
 export const MONTHS_PER_YEAR = 11;
+/** Visible days in the week: 1-8. Day 0 (iZ.day) is not counted. */
+export const DAYS_PER_WEEK = 8;
 export const VISIBLE_DAYS_PER_MONTH = 32;
 export const VISIBLE_DAYS_PER_YEAR = MONTHS_PER_YEAR * VISIBLE_DAYS_PER_MONTH; // 352
-export const CYCLES_PER_MONTH = VISIBLE_DAYS_PER_MONTH / 8; // 4
+export const CYCLES_PER_MONTH = VISIBLE_DAYS_PER_MONTH / DAYS_PER_WEEK; // 4
 
 export interface IzCyclePosition {
   /** Cycle position, 0-8. */
@@ -103,7 +108,7 @@ export function cyclePositionForDay(dayOfMonth: number): number {
       `iZ day of month must be an integer 1-${VISIBLE_DAYS_PER_MONTH}, got ${dayOfMonth}`,
     );
   }
-  return ((dayOfMonth - 1) % 8) + 1;
+  return ((dayOfMonth - 1) % DAYS_PER_WEEK) + 1;
 }
 
 export function getIzDay(monthIndex: number, dayOfMonth: number): IzDay {

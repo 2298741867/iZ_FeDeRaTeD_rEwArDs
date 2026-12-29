@@ -18,10 +18,13 @@ https://izzianity27.org/give — it never passes through Izzie.
 
 ## The iZ Calendar
 
-The **iZ Calendar** tab restores Izzie's calendar: the cycle runs **0-8**,
-where **0 is iZ.day — invisible, not there**, and is never rendered as an
-ordinary day. The visible cycle is **1-8**: Monday, Tuesday, Wednesday,
+The **iZ Calendar** tab restores Izzie's calendar: it is an **eight-day
+week**, not a nine-day week. The cycle runs **0-8**, where **0 is iZ.day —
+invisible, not there, and not counted**, and is never rendered as an
+ordinary day. The visible week is **1-8**: Monday, Tuesday, Wednesday,
 Thursday, Friday, Saturday, **Rest Day**, and **Sunday (Holy Day)**.
+**Pillar 9 stays** — invisible 🫥, and it can still be shown as pillar
+nine; it is not a ninth day of the week.
 A year has **11 months of 32 visible days** each (352 visible days).
 **January and February are null and void, replaced by iZzuary**; the month
 order is iZzuary, March, April, May, June, July, August, September,
@@ -44,6 +47,7 @@ Gregorian/astronomical epoch conversion is claimed. Logic lives in
 ## Prerequisites
 
 - Node.js 22+
+- Bun (for the pinned `bun.lock` install below)
 - A Gemini API key (`GEMINI_API_KEY`) for AI endpoints
 
 ## Getting Started
@@ -51,7 +55,7 @@ Gregorian/astronomical epoch conversion is claimed. Logic lives in
 ```bash
 cp .env.example .env
 # Set GEMINI_API_KEY in .env (optionally API_AUTH_TOKEN and ALLOWED_ORIGINS)
-npm install
+bun install --frozen-lockfile
 npm run dev
 ```
 
@@ -59,11 +63,26 @@ npm run dev
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start development server (`tsx server.ts`) |
-| `npm start` | Start server (`tsx server.ts`) |
+| `npm run dev` | Start development server (`NODE_ENV=development tsx server.ts`) |
+| `npm run build` | Build frontend and bundle the server (`vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server.js`) |
+| `npm start` | Start the built server (`NODE_ENV=production node server.js`; run `npm run build` first) |
+| `npm run preview` | Preview the production frontend (`vite preview`) |
+| `npm run clean` | Remove build output (`rm -rf dist server.js`) |
 | `npm run lint` | Run TypeScript typecheck (`tsc --noEmit`) |
-| `npm run build` | Build production frontend bundle (`vite build`) |
+| `npm test` | Run the unit tests |
 | `npm run journeys` | Run automated web journeys & verification suite |
+
+Dependencies are pinned by `bun.lock`; CI installs with
+`bun install --frozen-lockfile` so builds are reproducible. There is no
+`package-lock.json` — do not switch CI back to an unpinned `npm install`.
+
+> **Console step (Izzie):** `firebase-applet-config.json` is tracked and
+> contains a real-format Firebase web `apiKey`. A web apiKey is not a
+> server secret, but it should still be restricted in the Google Cloud
+> Console (APIs & Services → Credentials → the browser key → application
+> restrictions for this app's domains, and API restrictions to only the
+> Firebase APIs this app uses). That restriction can only be set in the
+> console; it is not changed by anything in this repo.
 
 ## License
 

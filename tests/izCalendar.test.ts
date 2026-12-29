@@ -4,6 +4,7 @@ import {
   IZ_CYCLE,
   IZ_MONTHS,
   IZ_VISIBLE_CYCLE,
+  DAYS_PER_WEEK,
   MONTHS_PER_YEAR,
   VISIBLE_DAYS_PER_MONTH,
   VISIBLE_DAYS_PER_YEAR,
@@ -62,6 +63,15 @@ describe('iZ calendar structure', () => {
         'Rest Day',
         'Sunday (Holy Day)',
       ],
+    );
+  });
+
+  it('is an eight-day week, not a nine-day week', () => {
+    assert.equal(DAYS_PER_WEEK, 8);
+    assert.equal(IZ_VISIBLE_CYCLE.length, 8);
+    assert.deepEqual(
+      IZ_VISIBLE_CYCLE.map((entry) => entry.position),
+      [1, 2, 3, 4, 5, 6, 7, 8],
     );
   });
 
