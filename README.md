@@ -72,9 +72,15 @@ npm run dev
 | `npm test` | Run the unit tests |
 | `npm run journeys` | Run automated web journeys & verification suite |
 
-Dependencies are pinned by `bun.lock`; CI installs with
-`bun install --frozen-lockfile` so builds are reproducible. There is no
-`package-lock.json` — do not switch CI back to an unpinned `npm install`.
+Dependencies are pinned by `bun.lock` (in sync with `package.json`), and
+the install step above uses `bun install --frozen-lockfile` so builds are
+reproducible. There is no `package-lock.json`. One step is still pending:
+`.github/workflows/ci.yml` still runs an unpinned `npm install`, because
+the GitHub integration used for the 2026-12-29 fix could not edit
+workflow files (403, no Workflows permission). To finish pinning CI, add
+an `oven-sh/setup-bun@v2` step to `ci.yml` and change its install step to
+`bun install --frozen-lockfile` (or grant the integration Workflows
+permission and re-apply).
 
 > **Console step (Izzie):** `firebase-applet-config.json` is tracked and
 > contains a real-format Firebase web `apiKey`. A web apiKey is not a
