@@ -5,6 +5,7 @@ import {
   Copy, Check, Bot, ArrowRight, Zap, RefreshCw, Layers, Eye, Code
 } from 'lucide-react';
 import { PaidApp, AppSubscription, AppCreditRedemption, ParticipantProfile, ContractEvent } from '../types/covenant';
+import { UtcAmoyBalanceChecker } from './UtcAmoyBalanceChecker';
 
 interface AppCreditsTabProps {
   apps: PaidApp[];
@@ -279,6 +280,9 @@ export const AppCreditsTab: React.FC<AppCreditsTabProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Founder wallet + read-only minted-UTC search on Polygon Amoy testnet */}
+      <UtcAmoyBalanceChecker />
 
       {/* Navigation Sub-Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-3">

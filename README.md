@@ -33,6 +33,23 @@ Gregorian/astronomical epoch conversion is claimed. Logic lives in
 `src/lib/izCalendar.ts`, UI in `src/components/IzCalendarTab.tsx`, tests in
 `tests/izCalendar.test.ts`.
 
+## UTC on Polygon Amoy testnet
+
+UTC was minted on the **Polygon Amoy testnet** (chain **80002**) — testnet
+only, not Polygon mainnet, and no dollar value is claimed. The token
+contract is `0x3Cd6536D0aa3757429C6d825804140F364a15164` (18 decimals), and
+Izzie's public founder / treasury wallet is
+`0xBd572EA949c281996629Bf9E2Cfb9ff659814306`. In the **Paid Apps & UTC
+Credits** tab, the "Check minted UTC" panel shows that wallet (with copy
+buttons and Amoy explorer links) and a search bar: paste any wallet address
+to read its minted UTC balance live from the testnet. The check is
+read-only — one `eth_call` to `balanceOf` through public Amoy RPC
+endpoints with fallbacks, no wallet connection, no keys, no signing, no
+transaction. Logic lives in `src/lib/utcAmoy.ts`, UI in
+`src/components/UtcAmoyBalanceChecker.tsx`, tests in
+`tests/utcAmoy.test.ts`. Everything here stays free; voluntary support and
+charity giving remain separate, as above.
+
 ## Features
 
 - **Hardened Gemini Backend (`server.ts`)**:
